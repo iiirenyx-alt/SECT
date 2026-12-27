@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SECT - free team shooter for Windows</title>
+<meta name="description" content="Download SECT, a team shooter for Windows PCs. Free early access, version 0.2.0.">
+<meta property="og:title" content="SECT">
+<meta property="og:description" content="A team shooter for Windows PCs. Free early access.">
+<meta property="og:image" content="hero.jpg">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Big;src:url(big.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Label;src:url(label.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Body;src:url(text.woff2) format("woff2");font-display:swap}
+:root{--orange:#ff851f;--black:#0c0d0f;--tile:#1c1d21;--edge:#464952;--white:#ebebeb;--grey:#a6a9b1}
+*{box-sizing:border-box;margin:0}
+html{background:var(--black);color:var(--white);font:17px/1.55 Body,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--orange)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+h1,h2{font-family:Big,Impact,sans-serif;font-weight:400;line-height:.98;text-wrap:balance}
+
+.hero{min-height:min(78vh,820px);background:linear-gradient(90deg,rgba(8,9,12,.82),rgba(8,9,12,.35) 48%,rgba(8,9,12,0) 70%),url(hero.jpg) 62% 30%/cover;display:flex;align-items:flex-end;padding:40px 0 132px}
+.hero .wrap{display:grid;gap:26px}
+.logo{width:min(300px,62vw);height:auto;margin-left:-8px}
+.hero h1{font-size:clamp(44px,7.4vw,96px);max-width:13ch}
+
+.get{position:relative;margin-top:-84px;background:var(--orange);color:var(--black);clip-path:polygon(0 0,calc(100% - 44px) 0,100% 44px,100% 100%,44px 100%,0 calc(100% - 44px));padding:38px 48px 40px;display:grid;grid-template-columns:auto 1fr;gap:14px 44px;align-items:center}
+.btn{display:inline-block;border:0;background:var(--black);color:#fff;font:400 34px/1 Big,Impact,sans-serif;text-decoration:none;padding:24px 38px 22px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.btn:hover{background:#2a2c32}
+.btn.small{font:400 22px/1 Label,sans-serif;padding:14px 22px 13px;background:var(--tile);color:var(--white)}
+.btn.small:hover{background:#303239}
+.get p{font-size:18px;max-width:52ch}
+.get:focus-within .btn:focus-visible{outline-color:var(--black)}
+.phone{display:none}
+
+.shots{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;padding-block:88px 0}
+.shots figure{display:grid;gap:12px;align-content:start}
+.shots figure:first-child{grid-row:span 2}
+.shots img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.shots figcaption{color:var(--grey)}
+.shots figcaption b{display:block;font:400 26px/1.15 Big,Impact,sans-serif;color:var(--white)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-block:88px}
+h2{font-size:clamp(34px,4vw,50px);margin-bottom:22px}
+.news{list-style:none;padding:0;display:grid;gap:11px}
+.news li{padding-left:24px;position:relative}
+.news li:before{content:"";position:absolute;left:0;top:.42em;border-left:10px solid var(--orange);border-block:6px solid transparent}
+.steps{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr}
+.steps li:before{content:counter(s);font:400 34px/1 Big,Impact,sans-serif;color:var(--orange)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+
+.help{border-top:1px solid var(--edge);padding-block:40px 56px;display:grid;gap:4px}
+details{border-bottom:1px solid #2a2c32}
+summary{cursor:pointer;padding:16px 0;font:400 23px/1.2 Label,sans-serif}
+summary::marker{color:var(--orange)}
+details p{color:#c9cbd0;max-width:72ch;padding:0 0 20px}
+code{font-size:14px;overflow-wrap:anywhere;color:var(--grey)}
+footer{color:var(--grey);font-size:15px;padding-bottom:48px}
+
+@media (max-width:820px){
+ .hero{background-position:58% 30%;padding-bottom:120px}
+ .get{grid-template-columns:1fr;padding:30px 26px 38px}
+ .shots,.two{grid-template-columns:1fr;padding-top:60px}
+ .two{gap:56px}
+}
+.on-phone .pc{display:none}
+.on-phone .phone{display:block}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <img class="logo" src="logo.png" alt="SECT" width="700" height="280">
+  <h1>Pick a side.<br>Hold the yard.</h1>
+</div></header>
+<main>
+  <section class="wrap get" aria-label="Download">
+    <a class="btn pc" href="https://github.com/iiirenyx-alt/SECT/releases/latest/download/SECT-Launcher.exe">Download for Windows</a>
+    <p class="pc">Free early access, version 0.2.0. You get a small launcher first. It downloads the game (1.4 GB) and keeps it up to date.</p>
+    <button class="btn phone" type="button" id="copy">Copy link</button>
+    <p class="phone">SECT runs on a Windows PC, not on a phone. Copy the link and open it there.</p>
+  </section>
+
+  <section class="wrap shots" aria-label="Pictures from the game">
+    <figure><img src="street.jpg" alt="A pickup in the streets of the Old Quarter map" width="1280" height="720"><figcaption><b>Seven maps, inside and out</b>Fight through old streets, a rail yard, a snow base and a harbour. Many houses have rooms and stairs.</figcaption></figure>
+    <figure><img src="strike.jpg" alt="A map of the level to choose where a strike lands" width="1280" height="720" loading="lazy"><figcaption><b>Choose where the strike lands</b>Get kills without dying and call in help.</figcaption></figure>
+    <figure><img src="sentry.jpg" alt="A sentry gun on a tripod" width="1280" height="720" loading="lazy"><figcaption><b>Set up your own turret</b>Pick three killstreaks before each match.</figcaption></figure>
+  </section>
+
+  <div class="wrap two">
+    <section>
+      <h2>New in 0.2.0</h2>
+      <ul class="news">
+<li>First public early access version</li>
+<li>7 maps: Old Quarter, Railhead, Permafrost, Factory, Shipyard, Outpost and Warehouse</li>
+<li>Online matches with friends or anybody, bots fill the empty places</li>
+<li>New light, sharper surfaces and better effects on every map</li>
+<li>Gunsmith with real attachments, weapon skins and operators</li>
+<li>Killstreaks: spy plane, air strike, missile, turret, drone and helicopter</li>
+<li>Private hosting: players never see each other&#39;s address</li>
+<li>Anticheat: the host checks hits, speed and scores</li>
+      </ul>
+      <div class="links">
+
+      </div>
+    </section>
+    <section>
+      <h2>Start playing</h2>
+      <ol class="steps">
+        <li>Download the launcher and open it.</li>
+        <li>Press Install and wait until it says Ready to play.</li>
+        <li>Press Play, choose a name, and join an open match. Or type in the match code from the stream.</li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="wrap help" aria-label="Help">
+    <details><summary>Windows shows a blue box: "Windows protected your PC"</summary><p>Windows shows this for new programs that not many people have downloaded yet. If you got the launcher from this page, press More info, then Run anyway. Only download SECT here, never from a link somebody else sends you.</p><p>To check your file yourself, its SHA-256 is:<br><code>c53c13b2b529f768d2691d1b8fba9d70fceb08650c3583422ae93fbb544c9bc1</code></p></details>
+    <details><summary>The match says my version is different</summary><p>Everybody in a match needs the same version. Close the game, open the launcher and press Update.</p></details>
+    <details><summary>The game doesn't start or looks broken</summary><p>Open the launcher and press Repair. It checks every file and downloads only the broken ones. Your level and coins stay.</p></details>
+    <details><summary>How do I remove it?</summary><p>Open Settings in Windows, go to Apps and remove SECT.</p></details>
+  </section>
+</main>
+<footer class="wrap">SECT by NEXSITE. Version 0.2.0, 2026-12-27.</footer>
+<script>
+if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) document.documentElement.classList.add('on-phone');
+document.getElementById('copy').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(location.href); e.target.textContent = 'Link copied'; }
+  catch { prompt('Copy this link:', location.href); }
+});
+</script>
+</body>
+</html>
